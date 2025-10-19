@@ -1,0 +1,222 @@
+:root {
+  --bg: #fdfdfd;
+  --text: #222;
+  --accent: #0070f3;
+  --border-color: #e0e0e0; /* Lighter border for clean look */
+  --subtle-text: #777;
+  --card-bg: #fff;
+  --shadow-color: rgba(0, 0, 0, 0.05);
+}
+
+body.dark {
+  --bg: #0e1117;
+  --text: #e2e2e2;
+  --accent: #58a6ff;
+  --border-color: #2e333a;
+  --subtle-text: #a0a0a0;
+  --card-bg: #1a202c;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Global setup and smooth animation */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif; /* Adding a common font */
+  max-width: 1000px; /* Increased max width for more content space */
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 2rem;
+  transition: border-bottom 0.4s ease;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* Theme Toggle Button */
+#theme-toggle {
+  background: var(--border-color); /* Subtle background for button */
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--text);
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+#theme-toggle:hover {
+  background: var(--subtle-text);
+  color: var(--bg);
+}
+
+/* Introduction Text */
+.intro {
+  text-align: center;
+  margin: 3rem 0;
+  font-size: 1.25rem;
+  font-weight: 300;
+}
+
+/* Post List Container - GRID Layout for Cards */
+.post-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive grid */
+  gap: 2rem;
+  padding-top: 1rem;
+}
+
+/* Individual Post Item - CARD Style */
+.post-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  cursor: pointer;
+  
+  /* Animation for posts loading in */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 
+    opacity 0.6s ease-out, 
+    transform 0.6s ease-out,
+    box-shadow 0.3s ease, 
+    border-color 0.3s ease;
+}
+
+.post-item:hover {
+  box-shadow: 0 8px 20px var(--shadow-color);
+  transform: translateY(18px); /* Subtle lift on hover */
+}
+
+.post-item.loaded {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.post-item h2 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.post-item h2 a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.post-item h2 a:hover {
+  text-decoration: underline;
+}
+
+.post-item .date {
+  font-size: 0.9rem;
+  color: var(--subtle-text);
+  margin: 0.5rem 0 1rem;
+  display: block;
+}
+
+.post-item .desc {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  margin: 4rem 0 2rem;
+  font-size: 0.9rem;
+  color: var(--subtle-text);
+}
+
+/* Post Page Specific Styles */
+.post-content {
+  max-width: 700px;
+  margin: 0 auto;
+  padding-top: 1rem;
+}
+
+.back {
+  display: inline-block;
+  margin: 1rem 0 2rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  transition: opacity 0.3s ease;
+}
+
+.back:hover {
+  opacity: 0.7;
+}
+
+/* Article Content */
+article {
+  /* Added transition for fade in */
+  transition: opacity 0.4s ease-in-out; 
+}
+
+article h1, article h2, article h3 {
+  margin-top: 2rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.25rem;
+}
+
+article p {
+  margin-top: 1rem;
+  line-height: 1.8;
+}
+
+article code {
+  background-color: var(--border-color);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+}
+
+/* Media Queries for Mobile Responsiveness */
+@media (max-width: 600px) {
+  body {
+    padding: 0 1rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+  
+  .navbar {
+    padding: 1rem 0;
+    margin-bottom: 1rem;
+  }
+
+  .intro {
+    font-size: 1.1rem;
+    margin: 2rem 0;
+  }
+
+  .post-list {
+    grid-template-columns: 1fr; /* Stack cards vertically on small screens */
+    gap: 1.5rem;
+  }
+  
+  .post-item {
+    padding: 1rem;
+  }
+
+  .post-item h2 {
+    font-size: 1.25rem;
+  }
+}

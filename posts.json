@@ -1,0 +1,14 @@
+[
+  {
+    "title": "My First Blog Post",
+    "slug": "my-first-blog",
+    "date": "2025-10-19",
+    "description": "How I built a Markdown-powered blog with HTML, CSS, and JS."
+  },
+  {
+    "title": "My GSoC Journey",
+    "slug": "gsoc-journey",
+    "date": "2025-07-15",
+    "description": "Lessons learned from contributing to Debian Med during Google Summer of Code."
+  }
+]
